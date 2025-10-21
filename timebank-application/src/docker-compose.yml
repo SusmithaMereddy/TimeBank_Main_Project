@@ -1,0 +1,58 @@
+# Use a recent version of the Docker Compose file format.
+version: '3.8'
+
+# Define the services (containers) that make up your application.
+services:
+  # Service 1: The MySQL Database
+  timebank-db:
+    image: mysql:8.0
+    container_name: timebank-db
+    ports:
+      # Maps your local machine's port 3306 to the container's port 3306.
+      # This is optional but allows you to connect to the database from your local machine
+      # using a tool like MySQL Workbench or DBeaver for easy inspection.
+      - "3306:3306"
+    environment:
+      # Sets the root password for the MySQL instance. Change this to a secure password.
+      MYSQL_ROOT_PASSWORD: Susmitha@2002
+      # Creates a new database named 'timebank_db' when the container first starts.
+      # This must match the database name in your JDBC URL.
+      MYSQL_DATABASE: timebank_db
+    volumes:
+      # This is a critical step for data persistence. It creates a named volume
+      # on your host machine to store the database data. Even if you stop and
+      # remove the container, your data will remain safe in this volume.
+      - timebank-db-data:/var/lib/mysql
+
+  # Service 2: The TimeBank Spring Boot Application
+  app:
+    container_name: timebank-app
+    # Tells Docker Compose to build an image from the Dockerfile in the current directory ('.').
+    build: .
+    ports:
+      # Maps your local machine's port 8080 to the container's port 8080.
+      - "8080:8080"
+    environment:
+      # --- IMPORTANT DATABASE CONFIGURATION ---
+      # This overrides the database URL from your application.properties file.
+      # 'timebank-db' is the hostname of our MySQL service defined above. Docker Compose
+      # provides automatic DNS resolution between services on the same network.
+      SPRING_DATASOURCE_URL: jdbc:mysql://localhost:3306/timebank_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      # These credentials are used by Spring Boot to connect to the database.
+      # Best practice is to use a dedicated user, but for simplicity, we'll use root here.
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Susmitha@2002 # Must match MYSQL_ROOT_PASSWORD above
+
+      # --- IMPORTANT JWT CONFIGURATION ---
+      # It's a best practice to provide secrets via environment variables.
+      # This overrides the 'jwt.secret' key from your application.properties file.
+      # NOTE: In Spring Boot, 'jwt.secret' becomes 'JWT_SECRET'.
+      JWT_SECRET: "bXktc2VjdXJlLXRpbWViYW5rLWp3dC1zZWNyZXQta2V5LXRoYXQtaXMtZGVmaW5pdGVseS1sb25nLWVub3VnaC1mb3ItaHM1MTItYWxnb3JpdGhtCg=="
+    depends_on:
+      # This tells Docker Compose to start the 'timebank-db' service before starting the 'app' service.
+      # This ensures the database is available when your application tries to connect.
+      - timebank-db
+
+# Defines the named volume that will be used for persisting database data.
+volumes:
+  timebank-db-data:

@@ -1,0 +1,477 @@
+/*
+==================================
+  FONT & GLOBAL STYLES
+==================================
+*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+  --success-color: #28a745;
+  --success-hover: #218838;
+  --danger-color: #dc3545;
+  --danger-hover: #c82333;
+  --warning-color: #ffc107;
+  --secondary-color: #6c757d;
+  --light-bg: #f8f9fa;
+  --white-bg: #ffffff;
+  --text-color: #333;
+  --text-light: #666;
+  --border-color: #dee2e6;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--light-bg);
+  color: var(--text-color);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+}
+
+/*
+==================================
+  NAVBAR STYLES
+==================================
+*/
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--white-bg);
+  padding: 1rem 5%;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-brand {
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--primary-color);
+}
+
+.nav-links a {
+  margin: 0 1rem;
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--primary-color);
+}
+
+.nav-logout-btn {
+  margin-left: 1rem;
+  padding: 0.6rem 1.2rem;
+  background-color: var(--danger-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.nav-logout-btn:hover {
+  background-color: var(--danger-hover);
+}
+
+/*
+==================================
+  GENERAL PAGE & HEADER STYLES
+==================================
+*/
+.page-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.page-tagline {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-light);
+  margin: 0;
+}
+
+.page-header-actions {
+  /* This container holds the "Create Offer" button */
+}
+
+/*
+==================================
+  HOMEPAGE (FULLSCREEN HERO)
+==================================
+*/
+.homepage-container {
+    height: calc(100vh - 80px);
+    display: flex;
+}
+
+.hero-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.hero-section h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+/*
+==================================
+  MODAL STYLES (for Login/SignUp)
+==================================
+*/
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: var(--white-bg);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/*
+==================================
+  AUTH & CREATE OFFER FORMS
+==================================
+*/
+.auth-form-container, .create-offer-container {
+  padding: 1rem;
+}
+
+.auth-form-container h2, .create-offer-container h2 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: 1.75rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-group input, 
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  font-family: 'Poppins', sans-serif;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.form-button {
+  width: auto;
+  padding: 0.8rem 1.5rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.form-button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+.form-button:disabled {
+  background-color: #a0caff;
+  cursor: not-allowed;
+}
+
+.error-message, .success-message {
+  text-align: center;
+  margin: 1rem 0 0 0;
+}
+.error-message { color: var(--danger-color); }
+.success-message { color: var(--success-color); }
+
+/* Wrapper for the form on the dashboard */
+.create-offer-form-wrapper {
+  max-width: 650px;
+  margin: 0 auto 2rem auto;
+  background-color: var(--white-bg);
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+/* General Button Styles */
+.btn {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-secondary { background-color: var(--secondary-color); color: white; }
+.btn-secondary:hover { background-color: #5a6268; }
+.btn-success { background-color: var(--success-color); color: white; }
+.btn-success:hover { background-color: var(--success-hover); }
+.btn-danger { background-color: var(--danger-color); color: white; }
+.btn-danger:hover { background-color: var(--danger-hover); }
+.mt-2 { margin-top: 1rem; }
+
+.divider {
+  border: 0;
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 2rem 0;
+}
+
+/*
+==================================
+  OFFER LIST STYLES (DASHBOARD)
+==================================
+*/
+.offer-list-container h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.offer-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.offer-item {
+  background-color: var(--white-bg);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+}
+.offer-item:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); }
+.offer-item-content { padding: 1.5rem; flex-grow: 1; }
+.offer-item-content h3 { margin-top: 0; color: var(--primary-color); }
+.offer-details { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: 0.9rem; color: var(--text-light); }
+.offer-item-action { padding: 0 1.5rem 1.5rem 1.5rem; }
+.request-btn { width: 100%; padding: 0.7rem; background-color: var(--success-color); color: white; border: none; border-radius: 5px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: background-color 0.2s; }
+.request-btn:hover:not(:disabled) { background-color: var(--success-hover); }
+.request-btn:disabled { background-color: #a3d9b1; cursor: not-allowed; }
+.success-message-inline { color: var(--success-color); font-weight: 500; margin-top: 0.5rem; }
+.error-message-inline { color: var(--danger-color); font-weight: 500; margin-top: 0.5rem; font-size: 0.9rem; }
+
+/*
+==================================
+  MY REQUESTS PAGE STYLES
+==================================
+*/
+.requests-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+.requests-column-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-top: 0;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--primary-color);
+}
+.requests-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.request-item-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end; /* Aligns items to the bottom */
+}
+.request-actions {
+  /* Remove margin-top and add align-self if needed */
+  display: flex;
+  gap: 0.75rem;
+}
+.request-item {
+  background-color: var(--white-bg);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--border-color);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+.request-item:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); }
+.request-item-content { padding: 1.5rem; }
+.request-title { font-size: 1.25rem; font-weight: 600; color: var(--text-color); margin-bottom: 1rem; }
+.request-meta { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem; color: var(--text-light); align-items: flex-start; }
+.request-meta span { display: flex; align-items: center; gap: 0.5rem; }
+.request-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+/* THIS IS THE NEW STYLE FOR THE SMALLER BUTTONS */
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* Status Borders & Badges */
+.status-border-pending { border-left-color: var(--warning-color); }
+.status-border-accepted { border-left-color: var(--success-color); }
+.status-border-rejected { border-left-color: var(--danger-color); }
+.status-border-completed { border-left-color: var(--secondary-color); }
+.status { padding: 0.25rem 0.75rem; border-radius: 50px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+.status-pending { background-color: #fff8e1; color: #f59e0b; }
+.status-accepted { background-color: #dcfce7; color: #22c55e; }
+.status-rejected { background-color: #fee2e2; color: #ef4444; }
+.status-completed { background-color: #e2e8f0; color: #64748b; }
+
+/* Responsive Media Queries */
+@media (max-width: 992px) {
+  .requests-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/*
+==================================
+  MY PROFILE PAGE STYLES
+==================================
+*/
+.profile-page-header { text-align: center; margin-bottom: 2rem; }
+.profile-page-header h1 { font-size: 2.25rem; font-weight: 600; color: var(--primary-color); }
+.profile-card { background-color: var(--white-bg); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); max-width: 650px; margin: 0 auto; overflow: hidden; }
+.profile-info { padding: 2.5rem 2.5rem 1.5rem 2.5rem; }
+.info-item { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; border-bottom: 1px solid var(--border-color); }
+.info-item:last-child { border-bottom: none; }
+.info-label { display: flex; align-items: center; gap: 0.75rem; font-weight: 500; color: var(--text-light); }
+.info-icon { color: var(--primary-color); }
+.info-value { font-weight: 600; font-size: 1.1rem; }
+.time-balance .balance-amount { font-size: 1.75rem; font-weight: 700; color: var(--primary-color); padding: 0.25rem 0.75rem; background-color: #e6f2ff; border-radius: 5px; }
+.time-balance .balance-amount span { font-size: 1rem; font-weight: 500; color: var(--text-light); margin-left: 0.25rem; }
+.profile-skills { padding: 1.5rem 2.5rem 2.5rem 2.5rem; }
+.skills-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.skills-header h2 { margin: 0; font-size: 1.5rem; font-weight: 600; display: flex; align-items: center; gap: 0.75rem; }
+.btn-edit-skills { background: none; border: 1px solid var(--primary-color); color: var(--primary-color); font-weight: 600; cursor: pointer; font-size: 0.9rem; padding: 0.4rem 0.8rem; border-radius: 5px; display: flex; align-items: center; gap: 0.5rem; transition: all 0.2s ease; }
+.btn-edit-skills:hover { background-color: var(--primary-color); color: white; }
+.skills-form textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 5px; font-size: 1rem; box-sizing: border-box; transition: box-shadow 0.2s, border-color 0.2s; font-family: 'Poppins', sans-serif; resize: vertical; min-height: 100px; margin-bottom: 1rem; }
+.skills-form textarea:focus { border-color: var(--primary-color); outline: none; box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2); }
+.skills-display { font-size: 1rem; color: var(--text-color); white-space: pre-wrap; background-color: var(--light-bg); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color); min-height: 50px; }
+.skills-form-actions { display: flex; gap: 1rem; justify-content: flex-end; }
+.skills-form-actions .btn { display: flex; align-items: center; gap: 0.5rem; }
+.profile-card-footer { background-color: var(--light-bg); padding: 1.25rem; display: flex; justify-content: center; align-items: center; border-top: 1px solid var(--border-color); }
+.history-toggle-button { background-image: linear-gradient(45deg, var(--primary-color), #3b00b3); color: white; border: none; font-weight: 600; font-size: 1rem; padding: 0.75rem 1.75rem; border-radius: 50px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.75rem; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2); }
+.history-toggle-button:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3); }
+
+/*
+==================================
+  TRANSACTION HISTORY STYLES
+==================================
+*/
+.history-section { max-width: 800px; margin: 1.5rem auto 2rem auto; }
+.transaction-history-container { background-color: var(--white-bg); padding: 2.5rem; border-radius: 12px; box-shadow: var(--shadow); }
+.transaction-history-container h2 { margin-top: 0; font-size: 1.75rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
+.no-transactions { text-align: center; padding: 2rem; background-color: var(--light-bg); border-radius: 8px; }
+.no-transactions p { margin: 0; font-size: 1.1rem; font-weight: 500; }
+.no-transactions span { font-size: 0.9rem; color: var(--text-light); }
+.transaction-table { width: 100%; border-collapse: collapse; }
+.transaction-table th, .transaction-table td { padding: 1.25rem 1rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+.transaction-table th { font-weight: 700; color: #495057; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.75px; }
+.transaction-table tbody tr:last-child td { border-bottom: none; }
+.transaction-table tbody tr:hover { background-color: #fcfcfc; }
+.th-date, .td-date { width: 35%; color: var(--text-light); }
+.th-amount { text-align: right; }
+.amount-earned, .amount-spent { font-weight: 700; font-size: 1.1rem; text-align: right; white-space: nowrap; }
+.amount-earned { color: var(--success-color); }
+.amount-spent { color: var(--danger-color); }
+.tx-icon { margin-right: 0.5rem; vertical-align: -2px; }
