@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8080/api', // The base URL of your Spring Boot backend
+  // This makes all API calls relative to the current domain.
+  baseURL: '/api', 
 });
 
 // This is a CRITICAL piece of code.
