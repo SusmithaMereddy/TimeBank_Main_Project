@@ -1,0 +1,72 @@
+# Use a modern version of the Docker Compose file format.
+version: '3.8'
+
+# Define all the services (containers) that make up the application.
+services:
+
+  # --- Service 1: The MySQL Database ---
+  timebank-db:
+    image: mysql:8.0
+    container_name: timebank-db
+    ports:
+      # Exposing port 3306 is optional but useful for development, as it allows you
+      # to connect to the database from your local machine with a tool like DBeaver or MySQL Workbench.
+      - "3306:3306"
+    environment:
+      # IMPORTANT: Change 'yourStrongPassword' to a secure password.
+      MYSQL_ROOT_PASSWORD: Susmitha@2002
+      # This creates the 'timebank_db' database when the container first starts.
+      MYSQL_DATABASE: timebank_db
+    volumes:
+      # This is critical for data persistence. It ensures that your database data
+      # is saved on your host machine and survives even if the container is removed.
+      - timebank-db-data:/var/lib/mysql
+    healthcheck:
+      # This command checks if the database is ready to accept connections.
+      # It prevents the backend from starting too early and crashing.
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      interval: 10s   # Check every 10 seconds.
+      timeout: 5s     # Wait up to 5 seconds for a response.
+      retries: 5      # Try up to 5 times before failing.
+
+  # --- Service 2: The Backend (Spring Boot API) ---
+  timebank-app:
+    container_name: timebank-app
+    # Build the image using the Dockerfile located in the './timebank-application' folder.
+    build: ./timebank-application
+    # NOTE: We do NOT expose any ports here. The backend should only be accessible
+    # from within the Docker network by our frontend's NGINX proxy. This is more secure.
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://timebank-db:3306/timebank_db
+      SPRING_DATASOURCE_USERNAME: root
+      # This password MUST match the MYSQL_ROOT_PASSWORD set for the database service above.
+      SPRING_DATASOURCE_PASSWORD: Susmitha@2002
+      # Provide the JWT secret as an environment variable.
+      JWT_SECRET: "bXktc2VjdXJlLXRpbWViYW5rLWp3dC1zZWNyZXQta2V5LXRoYXQtaXMtZGVmaW5pdGVseS1sb25nLWVub3VnaC1mb3ItaHM1MTItYWxnb3JpdGhtCg=="
+    depends_on:
+      timebank-db:
+        # This is the crucial instruction: Do not start this 'timebank-app' service
+        # until the 'timebank-db' service has passed its healthcheck and is 'healthy'.
+        condition: service_healthy
+
+  # --- Service 3: The Frontend (React App served by NGINX) ---
+  frontend:
+    container_name: timebank-frontend
+    # Build the image using the Dockerfile located in the './frontend' folder.
+    build: ./frontend
+    ports:
+      # This is the main entry point for the entire application.
+      # It maps port 80 on your VM to port 80 in the NGINX container.
+      - "80:80"
+    volumes:
+      # This mounts your custom NGINX configuration into the container,
+      # which is necessary for the reverse proxy to the backend to work.
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      # It's good practice to wait for the backend to be running before starting the web server.
+      - timebank-app
+
+# Define the named volume that Docker will manage for persisting our database data.
+volumes:
+  timebank-db-data:
+  
