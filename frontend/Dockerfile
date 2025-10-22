@@ -26,7 +26,7 @@ FROM nginx:1.25-alpine
 
 # Copy the optimized static files from the 'builder' stage's /app/build directory
 # into the NGINX web server's default public HTML directory.
-COPY --from=builder /app/build /usr/share/nginx/html
+COPY --from=builder /app/dist /usr/share/nginx/html
 
 # Tell Docker that the container will listen on port 80.
 EXPOSE 80
